@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How LLMs Work</title>
+  <meta name="description" content="Five interactive demos that show how large language models work, from next-word prediction to RLHF.">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    /* Hallmark · shape: kept · genre: modern-minimal · theme: brand · redesign: restyle
+     * paper: cream #fbf6e9 · accent: peach #f1a97a · display: Cooper Md BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V4 · weakest: H, hero now carries one sentence and a Start button */
     @font-face {
       font-family: 'Cooper Md BT';
       src: url('Cooper-Md-BT-Medium.ttf') format('truetype');
@@ -25,14 +31,22 @@
       --peach:       #f1a97a;
       --peach-light: #f9d4ba;
       --blue:        #5b8fc9;
+      --paper:       #fffcf3;
+      --font-display: 'Cooper Md BT', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --nav-glass:   rgba(251,246,233,0.96);
+      --shadow-card: 0 4px 20px rgba(46,64,40,0.08);
+      --focus-ring:  var(--green-dark);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body { height: 100%; overflow: hidden; }
+    html, body { overflow-x: clip; }
+    html.js, html.js body { height: 100%; overflow-y: clip; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       background: var(--cream);
       color: var(--green-dark);
       line-height: 1.65;
@@ -48,7 +62,7 @@
       overflow: hidden;
     }
 
-    .slide {
+    .js .slide {
       position: absolute;
       inset: 0;
       overflow-y: auto;
@@ -58,13 +72,13 @@
       pointer-events: none;
     }
 
-    .slide.active {
+    .js .slide.active {
       opacity: 1;
       transform: translateX(0);
       pointer-events: auto;
     }
 
-    .slide.slide-exit {
+    .js .slide.slide-exit {
       opacity: 0;
       transform: translateX(-32px);
       transition: opacity 0.32s ease, transform 0.32s ease;
@@ -77,7 +91,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem 2rem;
-      background: rgba(251,246,233,0.96);
+      background: var(--nav-glass);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--sage-light);
       z-index: 200;
@@ -88,7 +102,7 @@
       border: 1.5px solid var(--sage-light);
       border-radius: 20px;
       padding: 0.38rem 1.1rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.84rem;
       font-weight: 500;
       color: var(--green-dark);
@@ -119,7 +133,7 @@
     /* ── NAV ── */
     nav {
       flex-shrink: 0;
-      background: rgba(251,246,233,0.96);
+      background: var(--nav-glass);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--sage-light);
       display: flex;
@@ -156,23 +170,15 @@
     }
 
     /* ── TYPOGRAPHY ── */
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 0.6rem;
-    }
+    h1, h2 { text-wrap: balance; }
     h1 {
-      font-family: 'Cooper Md BT', serif;
+      font-family: var(--font-display);
       font-size: clamp(2.8rem, 6vw, 4.5rem);
       line-height: 1.08;
       color: var(--green-dark);
     }
     h2 {
-      font-family: 'Cooper Md BT', serif;
+      font-family: var(--font-display);
       font-size: clamp(1.8rem, 4vw, 2.4rem);
       color: var(--green-dark);
       margin-bottom: 1rem;
@@ -200,52 +206,38 @@
     .slide[data-slide="0"].active {
       display: flex;
     }
-    .scroll-hint {
-      color: var(--sage);
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(4px); }
-    }
 
     /* ── DEMO CARD ── */
     .demo-card {
-      background: #fff;
+      background: var(--paper);
       border-radius: 14px;
       padding: 1.75rem;
-      box-shadow: 0 4px 20px rgba(46,64,40,0.08);
+      box-shadow: var(--shadow-card);
       margin-top: 2.5rem;
     }
     .demo-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--sage);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--green-dark);
+      opacity: 0.7;
       margin-bottom: 1.25rem;
     }
 
     /* ── BUTTONS ── */
     .btn {
       background: var(--peach);
-      color: #fff;
+      color: var(--green-dark);
       border: none;
       border-radius: 8px;
       padding: 0.55rem 1.25rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.15s, transform 0.1s;
     }
-    .btn:hover  { background: #bf7248; }
+    .btn:hover  { background: var(--peach-light); }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { background: var(--sage-light); cursor: default; }
     .btn-ghost {
@@ -263,7 +255,7 @@
       padding: 1rem 1.25rem;
       background: var(--cream);
       border-radius: 8px;
-      border-left: 3.5px solid var(--peach);
+      border: 1px solid var(--sage-light);
       margin-bottom: 1.25rem;
       min-height: 3.2rem;
       line-height: 1.6;
@@ -305,11 +297,10 @@
       display: flex;
       align-items: center;
       padding-left: 0.55rem;
-      transition: width 0.5s cubic-bezier(.4,0,.2,1);
     }
     .prob-fill.top { background: var(--peach); }
     .prob-fill.second { background: var(--sage); }
-    .prob-pct { font-size: 0.72rem; color: #fff; font-weight: 600; }
+    .prob-pct { font-size: 0.72rem; color: var(--green-dark); font-weight: 600; }
     .pretrain-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
     /* ══════════════════════════════
@@ -359,7 +350,7 @@
     .analogy-box .op { opacity: 0.5; font-size: 0.95rem; }
     .analogy-box .result {
       background: var(--peach);
-      color: #fff;
+      color: var(--green-dark);
       border-radius: 20px;
       padding: 0.2rem 0.65rem;
       font-weight: 600;
@@ -379,13 +370,13 @@
       border: 1.5px solid var(--sage-light);
       border-radius: 8px;
       padding: 0.45rem 1rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.84rem;
       cursor: pointer;
       color: var(--green-dark);
-      transition: all 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .tog.active { background: var(--peach); color: #fff; border-color: var(--peach); }
+    .tog.active { background: var(--peach); color: var(--green-dark); border-color: var(--peach); }
 
     .tokens-wrap { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.25rem; }
     .token {
@@ -396,12 +387,12 @@
       background: var(--cream-dark);
       color: var(--green-dark);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
       border: 2px solid transparent;
       user-select: none;
     }
     .token:hover     { border-color: var(--peach); }
-    .token.focus     { background: var(--peach); color: #fff; }
+    .token.focus     { background: var(--peach); color: var(--green-dark); }
     .token.attending { background: var(--sage-light); border-color: var(--sage); }
     .token.dim       { opacity: 0.3; }
 
@@ -429,20 +420,20 @@
       margin-bottom: 1.5rem;
     }
     .pipeline-step {
-      background: var(--cream);
+      background: transparent;
       border-radius: 12px;
       padding: 1.1rem 0.75rem;
       text-align: center;
       border: 2px solid var(--sage-light);
-      transition: all 0.3s;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
     }
     .pipeline-step.active {
       border-color: var(--peach);
-      background: #fff;
-      box-shadow: 0 4px 14px rgba(212,132,90,0.18);
+      background: var(--paper);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--peach) 30%, transparent);
       transform: translateY(-2px);
     }
-    .step-icon  { font-size: 1.8rem; margin-bottom: 0.35rem; }
+    .step-icon  { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.2; color: var(--peach); margin-bottom: 0.35rem; }
     .step-name  { font-size: 0.78rem; font-weight: 600; margin-bottom: 0.2rem; }
     .step-desc  { font-size: 0.68rem; opacity: 0.65; line-height: 1.4; }
     .pipeline-arrow { text-align: center; font-size: 1.1rem; color: var(--sage); }
@@ -459,14 +450,12 @@
       grid-template-columns: 1fr 1fr 1fr;
       gap: 1rem;
     }
-    .h3h-card {
-      padding: 1.25rem;
-      border-radius: 10px;
-      background: var(--cream);
+    .h3h-item {
+      padding: 1rem 0 0;
       border-top: 3px solid var(--sage);
     }
-    .h3h-card.harmless { border-top-color: var(--red); }
-    .h3h-card.honest   { border-top-color: var(--blue); }
+    .h3h-item.harmless { border-top-color: var(--red); }
+    .h3h-item.honest   { border-top-color: var(--blue); }
     .h3h-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; }
     .h3h-desc  { font-size: 0.78rem; opacity: 0.75; line-height: 1.5; margin: 0; }
 
@@ -497,11 +486,10 @@
       gap: 0.5rem;
     }
     .nn-layer-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--sage);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--green-dark);
+      opacity: 0.7;
       margin-top: 0.75rem;
     }
     .nn-node {
@@ -541,9 +529,9 @@
       padding: 0.22rem 0.75rem;
       font-weight: 600;
       font-size: 0.88rem;
-      color: #fff;
+      color: var(--green-dark);
       margin-bottom: 0.15rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       align-self: flex-end;
       transition: background 0.2s;
     }
@@ -551,7 +539,7 @@
       display: flex;
       align-items: center;
       gap: 0.3rem;
-      font-family: 'DM Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.61rem;
     }
     .nn-dim-num {
@@ -567,7 +555,7 @@
       border-radius: 3px;
       overflow: hidden;
     }
-    .nn-dim-bar { height: 100%; border-radius: 3px; transition: width 0.35s ease; }
+    .nn-dim-bar { height: 100%; border-radius: 3px;  }
     .nn-dim-bar.pos { background: var(--peach); }
     .nn-dim-bar.neg { background: var(--red); opacity: 0.7; }
 
@@ -582,7 +570,7 @@
     .nn-pred-label {
       display: flex;
       justify-content: space-between;
-      font-family: 'DM Mono', monospace;
+      font-family: var(--font-body);
       font-size: 0.68rem;
       color: var(--green-dark);
     }
@@ -597,7 +585,6 @@
       height: 100%;
       border-radius: 3px;
       background: var(--peach);
-      transition: width 0.38s ease;
     }
 
     .nn-caption {
@@ -614,12 +601,12 @@
     .vec-tooltip {
       position: fixed;
       pointer-events: none;
-      background: rgba(251,246,233,0.97);
+      background: var(--nav-glass);
       border: 1px solid var(--sage-light);
       border-radius: 10px;
       padding: 0.65rem 0.85rem;
-      box-shadow: 0 4px 16px rgba(47,58,38,0.13);
-      font-family: 'DM Mono', monospace;
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--green-dark) 13%, transparent);
+      font-family: var(--font-mono);
       font-size: 0.7rem;
       color: var(--green-dark);
       opacity: 0;
@@ -629,12 +616,11 @@
     }
     .vec-tooltip.visible { opacity: 1; }
     .vec-tooltip-word {
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--sage);
+      color: var(--green-dark);
+      opacity: 0.7;
       margin-bottom: 0.45rem;
-      text-transform: uppercase;
     }
     .vec-row {
       display: flex;
@@ -680,9 +666,9 @@
       align-items: flex-start;
       gap: 1.25rem;
       padding: 1.4rem 1.5rem;
-      background: #fff;
+      background: var(--paper);
       border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(46,64,40,0.08);
+      box-shadow: var(--shadow-card);
       text-decoration: none;
       color: var(--green-dark);
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
@@ -690,30 +676,23 @@
     }
     .resource-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(46,64,40,0.12);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--green-dark) 12%, transparent);
       border-color: var(--sage-light);
-    }
-    .resource-icon {
-      font-size: 2rem;
-      flex-shrink: 0;
-      line-height: 1;
-      margin-top: 0.15rem;
     }
     .resource-body { flex: 1; }
     .resource-tag {
       display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--peach);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green-dark);
       background: var(--peach-light);
       border-radius: 20px;
       padding: 0.15rem 0.55rem;
       margin-bottom: 0.45rem;
     }
     .resource-title {
-      font-family: 'Cooper Md BT', serif;
+      font-family: var(--font-display);
       font-size: 1.15rem;
       line-height: 1.2;
       margin-bottom: 0.4rem;
@@ -731,9 +710,20 @@
       text-align: center;
       padding: 3rem 2rem;
       font-size: 0.78rem;
-      opacity: 0.4;
+      opacity: 0.7;
       border-top: 1px solid var(--sage-light);
       margin-top: 2rem;
+    }
+
+    /* ── FOCUS + MOTION ── */
+    a:focus-visible, button:focus-visible, .tog:focus-visible, .token:focus-visible, .pipeline-step:focus-visible, .nn-node:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      transition: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .scroll-hint { animation: none; }
     }
 
     /* ── RESPONSIVE ── */
@@ -762,25 +752,25 @@
   <div class="slide active" data-slide="0">
     <section id="hero" class="section-wrap">
       <h1>How Large Language<br>Models Work</h1>
-      <div class="scroll-hint">Click Next to begin →</div>
+      <p>Five interactive steps, from next-word prediction to RLHF.</p>
+      <button class="btn" id="btn-start">Start</button>
     </section>
   </div>
 
   <!-- ═══ SLIDE 1 · PRE-TRAINING ═══ -->
   <div class="slide" data-slide="1">
     <section id="pretraining" class="section-wrap">
-      <div class="section-label">Section 1 · Pre-Training</div>
-      <h2>Learning to Predict</h2>
+      <h2>Pre-training: learning to predict</h2>
       <p>At its core, an LLM is a <strong>next-word predictor</strong>. Given any piece of text, it assigns a probability distribution over every word in its vocabulary. Trained on billions of web pages, books, and code, the model learns the statistical structure of language at massive scale.</p>
       <p>Each click below picks the top predicted word and extends the sequence.</p>
 
       <div class="demo-card">
-        <div class="demo-label">Interactive · Next-Word Prediction</div>
+        <div class="demo-label">Next-word prediction</div>
         <div class="sentence-display" id="sentence-display"></div>
         <div class="prob-title">Top predicted next words</div>
         <div class="prob-bars" id="prob-bars"></div>
         <div class="pretrain-btns">
-          <button class="btn" id="btn-next">Pick top word →</button>
+          <button class="btn" id="btn-next">Pick top word</button>
           <button class="btn btn-ghost" id="btn-reset">Reset</button>
         </div>
       </div>
@@ -790,13 +780,12 @@
   <!-- ═══ SLIDE 2 · EMBEDDINGS ═══ -->
   <div class="slide" data-slide="2">
     <section id="embeddings" class="section-wrap">
-      <div class="section-label">Section 2 · Vector Embeddings</div>
-      <h2>Meaning as Math</h2>
+      <h2>Embeddings: meaning as math</h2>
       <p>Each word is mapped to a high-dimensional numeric vector called a <strong>word embedding</strong>. The model learns these representations during training so that words with related meanings end up nearby in vector space. Semantic similarity becomes geometric proximity.</p>
 
       <div class="demo-card">
-        <div class="demo-label">Interactive Map · Word Similarity Space</div>
-        <svg id="embed-svg" viewBox="0 0 700 340"></svg>
+        <div class="demo-label">Word similarity map</div>
+        <svg id="embed-svg" viewBox="0 0 700 340" role="img" aria-label="Word similarity map: related words cluster together"></svg>
         <div class="embed-legend">
           <div class="embed-legend-item"><div class="legend-dot" style="background:var(--peach)"></div>Royalty</div>
           <div class="embed-legend-item"><div class="legend-dot" style="background:var(--sage)"></div>Animals</div>
@@ -821,20 +810,19 @@
   <!-- ═══ SLIDE 3 · NEURAL NETS ═══ -->
   <div class="slide" data-slide="3">
     <section id="neural-nets" class="section-wrap">
-      <div class="section-label">Section 3 · Neural Networks</div>
-      <h2>The Building Block</h2>
+      <h2>Neural networks: the building block</h2>
       <p>LLMs are a type of <strong>neural network</strong>, a computational model loosely inspired by how neurons in the brain connect and signal each other. A neural network takes some input, passes it through layers of simple mathematical operations called <strong>neurons</strong>, and produces an output.</p>
-      <p>Each neuron takes a weighted sum of its inputs, applies a nonlinear function, and passes the result forward. The network "learns" by adjusting those <strong>weights</strong> during training so its outputs get closer to the correct answers.</p>
+      <p>Each neuron takes a weighted sum of its inputs, applies a nonlinear function, and passes the result forward. The network “learns” by adjusting those <strong>weights</strong> during training so its outputs get closer to the correct answers.</p>
       <p>LLMs take this idea to an extreme scale: hundreds of layers, billions of parameters (weights), and training data spanning most of the written internet. The input to each layer is a word embedding, a numeric vector representing the meaning of a word. The specific architecture LLMs use is called the <strong>transformer</strong>, which introduces a mechanism for modeling relationships across an entire sequence of words at once.</p>
 
       <div class="demo-card">
-        <div class="demo-label">Visual · Feedforward Neural Network</div>
+        <div class="demo-label">Feedforward neural network</div>
         <div class="nn-word-select" id="nn-word-select"></div>
         <div class="nn-row-wrap">
           <div class="nn-input-col" id="nn-input-col"></div>
-          <div class="nn-arrow">→</div>
+          <div class="nn-arrow" aria-hidden="true">→</div>
           <div class="nn-diagram" id="nn-diagram"></div>
-          <div class="nn-arrow">→</div>
+          <div class="nn-arrow" aria-hidden="true">→</div>
           <div class="nn-output-col" id="nn-output-col"></div>
         </div>
         <div class="nn-caption" id="nn-caption">Hover the input word to see its embedding. Click any layer to learn what it does.</div>
@@ -845,19 +833,18 @@
   <!-- ═══ SLIDE 4 · TRANSFORMERS ═══ -->
   <div class="slide" data-slide="4">
     <section id="transformers" class="section-wrap">
-      <div class="section-label">Section 4 · Transformers</div>
-      <h2>Context is Everything</h2>
+      <h2>Transformers: context is everything</h2>
       <p>Earlier architectures processed text sequentially, word by word. Transformers process all tokens in parallel using a mechanism called <strong>self-attention</strong>: each token computes a weighted sum over every other token to gather relevant context before making a prediction.</p>
-      <p><strong>Attention</strong> is a learned function that scores how much each word should "look at" every other word in the sequence. A high attention weight between two tokens means the model found their relationship useful for prediction. This lets the same word carry different meanings depending on context. Click any word below to see its attention weights.</p>
+      <p><strong>Attention</strong> is a learned function that scores how much each word should “look at” every other word in the sequence. A high attention weight between two tokens means the model found their relationship useful for prediction. This lets the same word carry different meanings depending on context. Click any word below to see its attention weights.</p>
 
       <div class="demo-card">
-        <div class="demo-label">Interactive · Self-Attention Weights</div>
+        <div class="demo-label">Self-attention weights</div>
         <div class="sent-toggle">
-          <button class="tog active" id="tog-0">💰 Financial bank</button>
-          <button class="tog" id="tog-1">🌊 River bank</button>
+          <button class="tog active" id="tog-0">Financial bank</button>
+          <button class="tog" id="tog-1">River bank</button>
         </div>
         <div class="tokens-wrap" id="tokens-wrap"></div>
-        <div class="attn-svg-wrap"><svg id="attn-svg"></svg></div>
+        <div class="attn-svg-wrap"><svg id="attn-svg" aria-hidden="true"></svg></div>
         <div class="attn-explain" id="attn-explain">Click any word to see which other words it attends to.</div>
       </div>
     </section>
@@ -866,54 +853,53 @@
   <!-- ═══ SLIDE 5 · RLHF ═══ -->
   <div class="slide" data-slide="5">
     <section id="rlhf" class="section-wrap">
-      <div class="section-label">Section 5 · RLHF</div>
-      <h2>Making Models Helpful</h2>
+      <h2>RLHF: making models helpful</h2>
       <p>Pre-training optimizes for text prediction, not for being useful or safe. <strong>Reinforcement Learning from Human Feedback (RLHF)</strong> is a fine-tuning stage where human raters rank model outputs, training a reward model on those preferences, and then using that reward signal to push the model toward responses that are Helpful, Harmless, and Honest.</p>
 
       <div class="demo-card">
-        <div class="demo-label">Visual · The RLHF Pipeline</div>
+        <div class="demo-label">The RLHF pipeline</div>
 
         <div class="rlhf-pipeline" id="rlhf-pipeline">
           <div class="pipeline-step active" data-idx="0">
-            <div class="step-icon">🤖</div>
+            <div class="step-icon" aria-hidden="true">1</div>
             <div class="step-name">Pre-trained Model</div>
             <div class="step-desc">Knows language, but not how to be helpful or safe</div>
           </div>
-          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
           <div class="pipeline-step" data-idx="1">
-            <div class="step-icon">💬</div>
+            <div class="step-icon" aria-hidden="true">2</div>
             <div class="step-name">Generate Responses</div>
             <div class="step-desc">Multiple different responses to the same prompt</div>
           </div>
-          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
           <div class="pipeline-step" data-idx="2">
-            <div class="step-icon">👩‍💻</div>
+            <div class="step-icon" aria-hidden="true">3</div>
             <div class="step-name">Humans Rate</div>
             <div class="step-desc">People rank which responses are best</div>
           </div>
-          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
           <div class="pipeline-step" data-idx="3">
-            <div class="step-icon">✨</div>
+            <div class="step-icon" aria-hidden="true">4</div>
             <div class="step-name">Improved Model</div>
             <div class="step-desc">Learns to produce preferred, safer responses</div>
           </div>
         </div>
 
         <div class="rlhf-step-btns">
-          <button class="btn" id="btn-rlhf">Walk through the steps →</button>
+          <button class="btn" id="btn-rlhf">Walk through the steps</button>
           <span class="step-caption" id="rlhf-caption"></span>
         </div>
 
         <div class="h3h-grid">
-          <div class="h3h-card helpful">
+          <div class="h3h-item helpful">
             <div class="h3h-title">Helpful</div>
             <p class="h3h-desc">Gives accurate, useful answers that genuinely address what the user is asking.</p>
           </div>
-          <div class="h3h-card harmless">
+          <div class="h3h-item harmless">
             <div class="h3h-title">Harmless</div>
             <p class="h3h-desc">Refuses to assist with dangerous, illegal, or harmful requests.</p>
           </div>
-          <div class="h3h-card honest">
+          <div class="h3h-item honest">
             <div class="h3h-title">Honest</div>
             <p class="h3h-desc">Acknowledges its own uncertainty and avoids making things up.</p>
           </div>
@@ -925,21 +911,18 @@
   <!-- ═══ SLIDE 6 · RESOURCES ═══ -->
   <div class="slide" data-slide="6">
     <section id="resources" class="section-wrap">
-      <div class="section-label">Further Reading</div>
-      <h2>Keep Exploring</h2>
+      <h2>Further reading</h2>
       <p>The following resources provide accessible extensions of the concepts introduced here. The first develops geometric and computational intuition; the second surveys foundational terminology across the field.</p>
 
       <div class="resource-list">
         <a class="resource-card" href="https://www.youtube.com/watch?v=LPZh9BOjkQs&amp;vl=en" target="_blank" rel="noopener">
-          <div class="resource-icon">🎥</div>
           <div class="resource-body">
-            <div class="resource-tag">Video · 7 min</div>
+            <div class="resource-tag">Video, 7 min</div>
             <div class="resource-title">Large Language Models Explained Briefly</div>
             <p class="resource-desc">A light introduction to LLMs, chatbots, pretraining, and transformers for viewers with no prior background in machine learning.</p>
           </div>
         </a>
         <a class="resource-card" href="https://blog.algomaster.io/p/20-ai-concepts-explained-simply?hide_intro_popup=true" target="_blank" rel="noopener">
-          <div class="resource-icon">📖</div>
           <div class="resource-body">
             <div class="resource-tag">Article</div>
             <div class="resource-title">20 AI Concepts Explained Simply</div>
@@ -948,23 +931,23 @@
         </a>
       </div>
     </section>
-    <footer>Built for COGS 9 · How LLMs Work</footer>
+    <footer>Built for COGS 9</footer>
   </div>
 
 </div>
 
 <div class="slide-nav-bar">
-  <button class="slide-btn" id="btn-slide-prev" disabled>← Back</button>
+  <button class="slide-btn" id="btn-slide-prev" disabled>Back</button>
   <div class="slide-dots" id="slide-dots">
-    <button class="slide-dot active" data-slide="0"></button>
-    <button class="slide-dot" data-slide="1"></button>
-    <button class="slide-dot" data-slide="2"></button>
-    <button class="slide-dot" data-slide="3"></button>
-    <button class="slide-dot" data-slide="4"></button>
-    <button class="slide-dot" data-slide="5"></button>
-    <button class="slide-dot" data-slide="6"></button>
+    <button class="slide-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+    <button class="slide-dot" data-slide="1" aria-label="Go to slide 2"></button>
+    <button class="slide-dot" data-slide="2" aria-label="Go to slide 3"></button>
+    <button class="slide-dot" data-slide="3" aria-label="Go to slide 4"></button>
+    <button class="slide-dot" data-slide="4" aria-label="Go to slide 5"></button>
+    <button class="slide-dot" data-slide="5" aria-label="Go to slide 6"></button>
+    <button class="slide-dot" data-slide="6" aria-label="Go to slide 7"></button>
   </div>
-  <button class="slide-btn" id="btn-slide-next">Next →</button>
+  <button class="slide-btn" id="btn-slide-next">Next</button>
 </div>
 
 <script>
@@ -993,9 +976,10 @@
     btnPrev.disabled = current === 0;
     const isLast = current === slides.length - 1;
     btnNext.disabled = isLast;
-    btnNext.textContent = isLast ? 'Done' : 'Next →';
+    btnNext.textContent = isLast ? 'Done' : 'Next';
   }
 
+  document.getElementById('btn-start').addEventListener('click', () => goTo(1));
   btnPrev.addEventListener('click', () => goTo(current - 1));
   btnNext.addEventListener('click', () => goTo(current + 1));
   dots.forEach(d     => d.addEventListener('click', () => goTo(+d.dataset.slide)));
@@ -1063,7 +1047,7 @@
       return `<div class="vec-row"><span class="vec-row-num">${val.toFixed(2)}</span>
         <div class="vec-row-bar-bg"><div class="vec-row-bar ${sign}" style="width:${pct}%"></div></div></div>`;
     }).join('');
-    tip.innerHTML = `<div class="vec-tooltip-word">${word}</div>${rows}<div class="vec-ellipsis">· · · 760 more</div>`;
+    tip.innerHTML = `<div class="vec-tooltip-word">${word}</div>${rows}<div class="vec-ellipsis">760 more dimensions</div>`;
     moveTip(e);
     tip.classList.add('visible');
   }
@@ -1307,7 +1291,7 @@ document.getElementById('btn-next').addEventListener('click', () => {
 
 document.getElementById('btn-reset').addEventListener('click', () => {
   ptState = 0;
-  document.getElementById('btn-next').textContent = 'Pick top word →';
+  document.getElementById('btn-next').textContent = 'Pick top word';
   document.getElementById('btn-next').disabled = false;
   renderPT(0);
 });
@@ -1440,7 +1424,7 @@ function initEmbed() {
         </div>
       </div>`;
     }).join('');
-    tip.innerHTML = `<div class="vec-tooltip-word">${word}</div>${rows}<div class="vec-ellipsis">· · · 760 more</div>`;
+    tip.innerHTML = `<div class="vec-tooltip-word">${word}</div>${rows}<div class="vec-ellipsis">760 more dimensions</div>`;
     positionTip(tip, e);
     tip.classList.add('visible');
   }
@@ -1635,11 +1619,11 @@ document.getElementById('btn-rlhf').addEventListener('click', () => {
 
   if (rlhfIdx >= steps.length - 1) {
     rlhfIdx = 0;
-    btn.textContent = 'Walk through the steps →';
+    btn.textContent = 'Walk through the steps';
     cap.textContent = '';
   } else {
     rlhfIdx++;
-    btn.textContent = rlhfIdx === steps.length - 1 ? '↺ Start over' : 'Next step →';
+    btn.textContent = rlhfIdx === steps.length - 1 ? 'Start over' : 'Next step';
     cap.textContent = CAPTIONS[rlhfIdx];
   }
 
