@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     /* Hallmark · shape: kept · genre: modern-minimal · theme: brand · redesign: restyle
-     * paper: cream #fbf6e9 · accent: peach #f1a97a · display: Cooper Md BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * paper: cream #fcfaf2 · accent: peach #eda23e · display: Cooper Md BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
      * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
     /* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V4 · weakest: H, hero now carries one sentence and a Start button */
     @font-face {
@@ -22,20 +22,21 @@
     }
 
     :root {
-      --cream:       #fbf6e9;
-      --cream-dark:  #f3ecd7;
-      --green-dark:  #2f3a26;
-      --red:         #d85455;
-      --sage:        #91ad94;
-      --sage-light:  #c8d6c9;
-      --peach:       #f1a97a;
-      --peach-light: #f9d4ba;
-      --blue:        #5b8fc9;
-      --paper:       #fffcf3;
+      --cream:       #fcfaf2;
+      --cream-dark:  #f5eeda;
+      --green-dark:  #3a2420;
+      --red:         #e2645d;
+      --sage:        #8ba07e;
+      --sage-light:  #d4ddc9;
+      --peach:       #eda23e;
+      --peach-light: #fbdcac;
+      --blue:        #5f9385;
+      --paper:       #fffdf9;
+      --bg:          #fcfcfc;
       --font-display: 'Cooper Md BT', serif;
       --font-body:    'DM Sans', sans-serif;
       --font-mono:    'DM Mono', monospace;
-      --nav-glass:   rgba(251,246,233,0.96);
+      --nav-glass:   rgba(252,252,252,0.96);
       --shadow-card: 0 4px 20px rgba(46,64,40,0.08);
       --focus-ring:  var(--green-dark);
     }
@@ -47,7 +48,7 @@
 
     body {
       font-family: var(--font-body);
-      background: var(--cream);
+      background: var(--bg);
       color: var(--green-dark);
       line-height: 1.65;
       display: flex;
@@ -158,9 +159,27 @@
 
     /* ── LAYOUT ── */
     .section-wrap {
-      max-width: 860px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 5.5rem 2rem 4rem;
+      padding: 2rem 2.5rem;
+    }
+    .js .slide { display: flex; flex-direction: column; }
+    .js .slide > section { margin: auto; width: 100%; }
+    @media (min-width: 960px) {
+      .section-wrap:not(#hero) {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+        align-items: center;
+        align-content: center;
+      }
+      .section-wrap:not(#hero) > * { grid-column: 1; }
+      .section-wrap:not(#hero) > .demo-card,
+      .section-wrap:not(#hero) > .resource-list {
+        grid-column: 2;
+        grid-row: 1 / span 6;
+        margin-top: 0;
+      }
     }
     .divider {
       height: 1px;
@@ -179,7 +198,8 @@
     }
     h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.15;
       color: var(--green-dark);
       margin-bottom: 1rem;
     }
@@ -194,6 +214,7 @@
     /* ── HERO ── */
     .slide[data-slide="0"] {
       display: flex;
+      text-align: center;
       align-items: center;
       justify-content: center;
     }
@@ -211,9 +232,9 @@
     .demo-card {
       background: var(--paper);
       border-radius: 14px;
-      padding: 1.75rem;
+      padding: 1.5rem;
       box-shadow: var(--shadow-card);
-      margin-top: 2.5rem;
+      margin-top: 2rem;
     }
     .demo-label {
       font-family: var(--font-body);
@@ -242,7 +263,7 @@
     .btn:disabled { background: var(--sage-light); cursor: default; }
     .btn-ghost {
       background: transparent;
-      color: var(--peach);
+      color: var(--green-dark);
       border: 1.5px solid var(--peach);
     }
     .btn-ghost:hover { background: var(--peach-light); }
@@ -261,7 +282,7 @@
       line-height: 1.6;
     }
     .new-word {
-      color: var(--peach);
+      color: var(--red);
       font-weight: 600;
     }
     .cursor {
@@ -308,7 +329,7 @@
     ══════════════════════════════ */
     #embed-svg {
       width: 100%;
-      height: 360px;
+      height: 320px;
       background: var(--cream);
       border-radius: 10px;
       display: block;
@@ -433,12 +454,12 @@
       box-shadow: 0 4px 14px color-mix(in srgb, var(--peach) 30%, transparent);
       transform: translateY(-2px);
     }
-    .step-icon  { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.2; color: var(--peach); margin-bottom: 0.35rem; }
+    .step-icon  { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.2; color: var(--red); margin-bottom: 0.35rem; }
     .step-name  { font-size: 0.78rem; font-weight: 600; margin-bottom: 0.2rem; }
     .step-desc  { font-size: 0.68rem; opacity: 0.65; line-height: 1.4; }
     .pipeline-arrow { text-align: center; font-size: 1.1rem; color: var(--sage); }
 
-    .rlhf-step-btns { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 2rem; }
+    .rlhf-step-btns { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 1.25rem; min-height: 2.4rem; }
     .step-caption {
       font-size: 0.88rem;
       opacity: 0.7;
@@ -462,6 +483,20 @@
     /* ══════════════════════════════
        NEURAL NETS
     ══════════════════════════════ */
+    .vec-tab {
+      background: var(--cream);
+      border: 1.5px solid var(--sage-light);
+      border-radius: 8px;
+      padding: 0.3rem 0.8rem;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      color: var(--green-dark);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .vec-tab:hover { border-color: var(--peach); }
+    .vec-tab.active { background: var(--peach); border-color: var(--peach); }
+    .vec-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; transition: none; }
     .nn-word-select {
       display: flex;
       gap: 0.4rem;
@@ -708,7 +743,7 @@
     /* ── FOOTER ── */
     footer {
       text-align: center;
-      padding: 3rem 2rem;
+      padding: 1.25rem 2rem;
       font-size: 0.78rem;
       opacity: 0.7;
       border-top: 1px solid var(--sage-light);
@@ -752,7 +787,7 @@
   <div class="slide active" data-slide="0">
     <section id="hero" class="section-wrap">
       <h1>How Large Language<br>Models Work</h1>
-      <p>Five interactive steps, from next-word prediction to RLHF.</p>
+      <p>Five short interactive slides, from next-word prediction to RLHF.</p>
       <button class="btn" id="btn-start">Start</button>
     </section>
   </div>
@@ -761,8 +796,8 @@
   <div class="slide" data-slide="1">
     <section id="pretraining" class="section-wrap">
       <h2>Pre-training: learning to predict</h2>
-      <p>At its core, an LLM is a <strong>next-word predictor</strong>. Given any piece of text, it assigns a probability distribution over every word in its vocabulary. Trained on billions of web pages, books, and code, the model learns the statistical structure of language at massive scale.</p>
-      <p>Each click below picks the top predicted word and extends the sequence.</p>
+      <p>An LLM is a <strong>next-word predictor</strong>. Given some text, it assigns a probability to every word in its vocabulary. Training on billions of web pages, books and code teaches it how language tends to go.</p>
+      <p>Each click picks the most likely next word and adds it to the sentence.</p>
 
       <div class="demo-card">
         <div class="demo-label">Next-word prediction</div>
@@ -781,7 +816,8 @@
   <div class="slide" data-slide="2">
     <section id="embeddings" class="section-wrap">
       <h2>Embeddings: meaning as math</h2>
-      <p>Each word is mapped to a high-dimensional numeric vector called a <strong>word embedding</strong>. The model learns these representations during training so that words with related meanings end up nearby in vector space. Semantic similarity becomes geometric proximity.</p>
+      <p>The model stores each word as a long list of numbers called a <strong>word embedding</strong>. Training moves words with related meanings close together, so you can measure how similar two words are by the distance between them.</p>
+      <p>Hover a word on the map to see part of its embedding.</p>
 
       <div class="demo-card">
         <div class="demo-label">Word similarity map</div>
@@ -801,7 +837,7 @@
           <span class="chip">woman</span>
           <span class="op">≈</span>
           <span class="result">queen</span>
-          <span style="opacity:.55;font-size:.8rem;">relationships encoded as vector arithmetic</span>
+          <span style="opacity:.7;font-size:.8rem;">the step from man to woman is the same as the step from king to queen</span>
         </div>
       </div>
     </section>
@@ -811,9 +847,8 @@
   <div class="slide" data-slide="3">
     <section id="neural-nets" class="section-wrap">
       <h2>Neural networks: the building block</h2>
-      <p>LLMs are a type of <strong>neural network</strong>, a computational model loosely inspired by how neurons in the brain connect and signal each other. A neural network takes some input, passes it through layers of simple mathematical operations called <strong>neurons</strong>, and produces an output.</p>
-      <p>Each neuron takes a weighted sum of its inputs, applies a nonlinear function, and passes the result forward. The network “learns” by adjusting those <strong>weights</strong> during training so its outputs get closer to the correct answers.</p>
-      <p>LLMs take this idea to an extreme scale: hundreds of layers, billions of parameters (weights), and training data spanning most of the written internet. The input to each layer is a word embedding, a numeric vector representing the meaning of a word. The specific architecture LLMs use is called the <strong>transformer</strong>, which introduces a mechanism for modeling relationships across an entire sequence of words at once.</p>
+      <p>An LLM is a <strong>neural network</strong>, a model loosely inspired by neurons in the brain. Input passes through layers of simple units called <strong>neurons</strong>. Each one takes a weighted sum of its inputs, applies a nonlinear function and passes the result on.</p>
+      <p>Training adjusts those <strong>weights</strong> until the outputs get closer to the right answers. LLMs do this with hundreds of layers, billions of weights and most of the written internet as training data. Their inputs are word embeddings, and their architecture is the <strong>transformer</strong>, up next.</p>
 
       <div class="demo-card">
         <div class="demo-label">Feedforward neural network</div>
@@ -834,8 +869,8 @@
   <div class="slide" data-slide="4">
     <section id="transformers" class="section-wrap">
       <h2>Transformers: context is everything</h2>
-      <p>Earlier architectures processed text sequentially, word by word. Transformers process all tokens in parallel using a mechanism called <strong>self-attention</strong>: each token computes a weighted sum over every other token to gather relevant context before making a prediction.</p>
-      <p><strong>Attention</strong> is a learned function that scores how much each word should “look at” every other word in the sequence. A high attention weight between two tokens means the model found their relationship useful for prediction. This lets the same word carry different meanings depending on context. Click any word below to see its attention weights.</p>
+      <p>Older models read text one word at a time. Transformers read every token at once and use <strong>self-attention</strong> to decide which other tokens matter for each one.</p>
+      <p>A high attention weight between two words means the model found their relationship useful for prediction. That is how “bank” can mean a building in one sentence and a riverside in another. Click a word to see its weights.</p>
 
       <div class="demo-card">
         <div class="demo-label">Self-attention weights</div>
@@ -854,7 +889,8 @@
   <div class="slide" data-slide="5">
     <section id="rlhf" class="section-wrap">
       <h2>RLHF: making models helpful</h2>
-      <p>Pre-training optimizes for text prediction, not for being useful or safe. <strong>Reinforcement Learning from Human Feedback (RLHF)</strong> is a fine-tuning stage where human raters rank model outputs, training a reward model on those preferences, and then using that reward signal to push the model toward responses that are Helpful, Harmless, and Honest.</p>
+      <p>Pre-training teaches a model to predict text, which doesn't make it useful or safe on its own.</p>
+      <p>In <strong>reinforcement learning from human feedback (RLHF)</strong>, people rank the model's responses. A reward model learns from those rankings, and its score pushes the model toward answers that are helpful, harmless and honest.</p>
 
       <div class="demo-card">
         <div class="demo-label">The RLHF pipeline</div>
@@ -893,15 +929,15 @@
         <div class="h3h-grid">
           <div class="h3h-item helpful">
             <div class="h3h-title">Helpful</div>
-            <p class="h3h-desc">Gives accurate, useful answers that genuinely address what the user is asking.</p>
+            <p class="h3h-desc">Gives accurate answers to what the user actually asked.</p>
           </div>
           <div class="h3h-item harmless">
             <div class="h3h-title">Harmless</div>
-            <p class="h3h-desc">Refuses to assist with dangerous, illegal, or harmful requests.</p>
+            <p class="h3h-desc">Declines dangerous, illegal or harmful requests.</p>
           </div>
           <div class="h3h-item honest">
             <div class="h3h-title">Honest</div>
-            <p class="h3h-desc">Acknowledges its own uncertainty and avoids making things up.</p>
+            <p class="h3h-desc">Says when it's unsure and doesn't make things up.</p>
           </div>
         </div>
       </div>
@@ -912,21 +948,21 @@
   <div class="slide" data-slide="6">
     <section id="resources" class="section-wrap">
       <h2>Further reading</h2>
-      <p>The following resources provide accessible extensions of the concepts introduced here. The first develops geometric and computational intuition; the second surveys foundational terminology across the field.</p>
+      <p>A short video if you want the intuition again from a different angle, and an article if you want definitions for the terms that come up next.</p>
 
       <div class="resource-list">
         <a class="resource-card" href="https://www.youtube.com/watch?v=LPZh9BOjkQs&amp;vl=en" target="_blank" rel="noopener">
           <div class="resource-body">
             <div class="resource-tag">Video, 7 min</div>
             <div class="resource-title">Large Language Models Explained Briefly</div>
-            <p class="resource-desc">A light introduction to LLMs, chatbots, pretraining, and transformers for viewers with no prior background in machine learning.</p>
+            <p class="resource-desc">An introduction to LLMs, chatbots, pretraining and transformers for people with no machine learning background.</p>
           </div>
         </a>
         <a class="resource-card" href="https://blog.algomaster.io/p/20-ai-concepts-explained-simply?hide_intro_popup=true" target="_blank" rel="noopener">
           <div class="resource-body">
             <div class="resource-tag">Article</div>
             <div class="resource-title">20 AI Concepts Explained Simply</div>
-            <p class="resource-desc">A concise reference covering 20 foundational concepts in AI and machine learning, including tokenization, sampling temperature, retrieval-augmented generation, and fine-tuning, written for a general audience.</p>
+            <p class="resource-desc">Plain definitions of 20 AI and machine learning terms, including tokenization, sampling temperature, retrieval-augmented generation and fine-tuning.</p>
           </div>
         </a>
       </div>
@@ -1001,25 +1037,25 @@
     { label: 'Output', nodes: 2 },
   ];
   const LAYER_CAPTIONS = [
-    'Each input neuron receives one dimension of the word embedding — three shown here, real models use hundreds.',
+    'Each input neuron gets one dimension of the word embedding. This diagram shows three; real models use hundreds.',
     'Hidden layer 1: each neuron computes a weighted sum of all inputs and applies a nonlinear activation function.',
-    'Hidden layer 2: the representation gets more abstract. The network is learning what features matter for prediction.',
+    'Hidden layer 2 builds more abstract features out of layer 1, the ones that help predict the next word.',
     'The output neurons produce a probability over the vocabulary. The highest-scoring word is the prediction.',
   ];
   const NN_WORDS = {
     king: {
       vec: [ 0.84, -0.31,  0.72,  0.15, -0.58,  0.91,  0.43, -0.22],
-      color: '#f1a97a',
+      color: '#eda23e',
       preds: [{ word: 'queen', prob: 0.73 }, { word: 'throne', prob: 0.45 }, { word: 'prince', prob: 0.38 }],
     },
     cat: {
       vec: [-0.12,  0.74, -0.38,  0.22,  0.81, -0.17,  0.65,  0.48],
-      color: '#91ad94',
+      color: '#8ba07e',
       preds: [{ word: 'dog', prob: 0.71 }, { word: 'sat', prob: 0.58 }, { word: 'purrs', prob: 0.43 }],
     },
     run: {
       vec: [-0.33, -0.41,  0.55,  0.38, -0.22,  0.14,  0.19,  0.72],
-      color: '#5b8fc9',
+      color: '#5f9385',
       preds: [{ word: 'fast', prob: 0.68 }, { word: 'away', prob: 0.55 }, { word: 'sprint', prob: 0.41 }],
     },
   };
@@ -1165,7 +1201,7 @@
             line.setAttribute('y1', (pr.top  + pr.bottom) / 2 - diagRect.top);
             line.setAttribute('x2', (cr.left + cr.right)  / 2 - diagRect.left);
             line.setAttribute('y2', (cr.top  + cr.bottom) / 2 - diagRect.top);
-            line.setAttribute('stroke',       isActive ? '#f1a97a' : '#c8d6c9');
+            line.setAttribute('stroke',       isActive ? '#eda23e' : '#d4ddc9');
             line.setAttribute('stroke-width', isActive ? '1.5'    : '1');
             line.setAttribute('opacity',      isActive ? '0.7'    : '0.4');
             svg.appendChild(line);
@@ -1304,32 +1340,32 @@ renderPT(0);
 ═══════════════════════════════════════ */
 const WORDS = [
   // Royalty — top-left
-  { w: 'king',    x: 110, y:  60, g: 'royalty', c: '#f1a97a' },
-  { w: 'queen',   x: 185, y:  80, g: 'royalty', c: '#f1a97a' },
-  { w: 'prince',  x: 130, y: 125, g: 'royalty', c: '#f1a97a' },
-  { w: 'crown',   x: 195, y: 130, g: 'royalty', c: '#f1a97a' },
-  { w: 'throne',  x: 155, y: 170, g: 'royalty', c: '#f1a97a' },
+  { w: 'king',    x: 110, y:  60, g: 'royalty', c: '#eda23e' },
+  { w: 'queen',   x: 185, y:  80, g: 'royalty', c: '#eda23e' },
+  { w: 'prince',  x: 130, y: 125, g: 'royalty', c: '#eda23e' },
+  { w: 'crown',   x: 195, y: 130, g: 'royalty', c: '#eda23e' },
+  { w: 'throne',  x: 155, y: 170, g: 'royalty', c: '#eda23e' },
 
   // Animals — top-right
-  { w: 'cat',    x: 520, y:  55, g: 'animals', c: '#91ad94' },
-  { w: 'dog',    x: 610, y:  70, g: 'animals', c: '#91ad94' },
-  { w: 'kitten', x: 545, y: 115, g: 'animals', c: '#91ad94' },
-  { w: 'puppy',  x: 625, y: 120, g: 'animals', c: '#91ad94' },
-  { w: 'pet',    x: 580, y: 160, g: 'animals', c: '#91ad94' },
+  { w: 'cat',    x: 520, y:  55, g: 'animals', c: '#8ba07e' },
+  { w: 'dog',    x: 610, y:  70, g: 'animals', c: '#8ba07e' },
+  { w: 'kitten', x: 545, y: 115, g: 'animals', c: '#8ba07e' },
+  { w: 'puppy',  x: 625, y: 120, g: 'animals', c: '#8ba07e' },
+  { w: 'pet',    x: 580, y: 160, g: 'animals', c: '#8ba07e' },
 
   // Emotions — bottom-left
-  { w: 'happy', x: 100, y: 240, g: 'emotions', c: '#d85455' },
-  { w: 'joy',   x: 175, y: 265, g: 'emotions', c: '#d85455' },
-  { w: 'sad',   x: 120, y: 300, g: 'emotions', c: '#d85455' },
-  { w: 'angry', x: 210, y: 295, g: 'emotions', c: '#d85455' },
-  { w: 'fear',  x: 165, y: 315, g: 'emotions', c: '#d85455' },
+  { w: 'happy', x: 100, y: 240, g: 'emotions', c: '#e2645d' },
+  { w: 'joy',   x: 175, y: 265, g: 'emotions', c: '#e2645d' },
+  { w: 'sad',   x: 120, y: 300, g: 'emotions', c: '#e2645d' },
+  { w: 'angry', x: 210, y: 295, g: 'emotions', c: '#e2645d' },
+  { w: 'fear',  x: 165, y: 315, g: 'emotions', c: '#e2645d' },
 
   // Movement — bottom-right
-  { w: 'run',    x: 520, y: 245, g: 'movement', c: '#5b8fc9' },
-  { w: 'sprint', x: 605, y: 250, g: 'movement', c: '#5b8fc9' },
-  { w: 'walk',   x: 535, y: 300, g: 'movement', c: '#5b8fc9' },
-  { w: 'jog',    x: 615, y: 295, g: 'movement', c: '#5b8fc9' },
-  { w: 'leap',   x: 570, y: 320, g: 'movement', c: '#5b8fc9' },
+  { w: 'run',    x: 520, y: 245, g: 'movement', c: '#5f9385' },
+  { w: 'sprint', x: 605, y: 250, g: 'movement', c: '#5f9385' },
+  { w: 'walk',   x: 535, y: 300, g: 'movement', c: '#5f9385' },
+  { w: 'jog',    x: 615, y: 295, g: 'movement', c: '#5f9385' },
+  { w: 'leap',   x: 570, y: 320, g: 'movement', c: '#5f9385' },
 ];
 
 // Illustrative vectors — 8 dims shown, scaled to look plausible
@@ -1366,10 +1402,10 @@ function initEmbed() {
 
   // Faint cluster halos
   const clusters = [
-    { cx: 155, cy: 115, rx: 105, ry: 85, c: '#f1a97a' },
-    { cx: 575, cy: 110, rx: 90,  ry: 80, c: '#91ad94' },
-    { cx: 160, cy: 280, rx: 95,  ry: 65, c: '#d85455' },
-    { cx: 570, cy: 285, rx: 95,  ry: 65, c: '#5b8fc9' },
+    { cx: 155, cy: 115, rx: 105, ry: 85, c: '#eda23e' },
+    { cx: 575, cy: 110, rx: 90,  ry: 80, c: '#8ba07e' },
+    { cx: 160, cy: 280, rx: 95,  ry: 65, c: '#e2645d' },
+    { cx: 570, cy: 285, rx: 95,  ry: 65, c: '#5f9385' },
   ];
   clusters.forEach(cl => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
@@ -1394,7 +1430,7 @@ function initEmbed() {
     const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     txt.setAttribute('x', w.x + 11); txt.setAttribute('y', w.y + 4);
     txt.setAttribute('font-size', '12'); txt.setAttribute('font-family', 'DM Sans, sans-serif');
-    txt.setAttribute('fill', '#2f3a26');
+    txt.setAttribute('fill', '#3a2420');
     txt.textContent = w.w;
 
     g.appendChild(circ); g.appendChild(txt);
@@ -1481,7 +1517,7 @@ const SENTENCES = [
       'went':  { 'I': 0.72, 'to': 0.5, 'bank': 0.38 },
     },
     explain: {
-      'bank':  '"bank" attends strongly to "money": context disambiguates this as a financial institution, not a riverbank.',
+      'bank':  '"bank" attends strongly to "money", so the model reads it as the financial kind of bank.',
       'money': '"money" confirms the financial reading, attending strongly back to "bank".',
       'I':     '"I" is the subject. It attends most to "went", the verb it controls.',
       'went':  '"went" links the subject "I" to the destination "bank".',
@@ -1497,12 +1533,12 @@ const SENTENCES = [
       'walked': { 'I': 0.74, 'along': 0.52, 'bank': 0.28 },
     },
     explain: {
-      'bank':   '"bank" now attends strongly to "river". Same word, completely different representation because of context.',
+      'bank':   '"bank" now attends strongly to "river", so the model reads it as a riverbank this time.',
       'river':  '"river" resolves the ambiguity, attending strongly back to "bank".',
       'I':      '"I" attends to "walked", the same subject-verb pattern as in Sentence A.',
       'walked': '"walked" links the subject "I" to the location "bank".',
     },
-    default: 'Try clicking "bank" again. Notice how different the attention pattern is.'
+    default: 'Click "bank" again and compare its weights with the first sentence.'
   },
 ];
 
@@ -1573,7 +1609,7 @@ function drawAttentionArcs(sentIdx, focusTok) {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', `M ${p1.x} 5 Q ${mx} ${cy} ${p2.x} 5`);
     path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', '#f1a97a');
+    path.setAttribute('stroke', '#eda23e');
     path.setAttribute('stroke-width', (w * 3).toFixed(1));
     path.setAttribute('opacity', (w * 0.85).toFixed(2));
     path.setAttribute('stroke-linecap', 'round');
@@ -1602,7 +1638,7 @@ window.addEventListener('resize', () => { if (curToken) renderTransformer(curSen
    RLHF
 ═══════════════════════════════════════ */
 const CAPTIONS = [
-  'A model trained on raw internet text knows language, but it has no sense of how to be helpful.',
+  'A model trained on raw internet text knows language but has no sense of how to be helpful.',
   'Given a prompt, the model generates several candidate responses.',
   'Human labelers rank the responses from best to worst.',
   'The model is fine-tuned to produce responses more like the ones humans preferred.',
