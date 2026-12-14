@@ -173,11 +173,19 @@
         align-items: center;
         align-content: center;
       }
+      /* The equal spacer rows above and below hold the text, as one block,
+         level with the middle of the visual beside it. */
+      .section-wrap:not(#hero) { grid-template-rows: 1fr auto auto auto 1fr; }
       .section-wrap:not(#hero) > * { grid-column: 1; }
+      .section-wrap:not(#hero) > h2 { grid-row: 2; }
+      .section-wrap:not(#hero) > h2 + p { grid-row: 3; }
+      .section-wrap:not(#hero) > h2 + p + p { grid-row: 4; }
+      .section-wrap:not(#hero) > p:has(+ .demo-card),
+      .section-wrap:not(#hero) > p:has(+ .resource-list) { margin-bottom: 0; }
       .section-wrap:not(#hero) > .demo-card,
       .section-wrap:not(#hero) > .resource-list {
         grid-column: 2;
-        grid-row: 1 / span 6;
+        grid-row: 1 / -1;
         margin-top: 0;
       }
     }
